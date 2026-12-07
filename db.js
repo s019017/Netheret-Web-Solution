@@ -43,3 +43,5 @@ if (ticketsCount.total === 0) {
         "email@email.email"
     );
 };
+
+module.exports = db;
