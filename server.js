@@ -9,6 +9,10 @@ const sqlite3 = require('better-sqlite3');
 
 const db = require('./db');
 
+function idCheck(bareID){
+    const id = Number(bareID);
+    return id ? id : null
+}
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
@@ -18,9 +22,30 @@ app.get('/api/staff', (req,res) => {
     res.json(result);
 });
 
+app.get('/api/staff/:id', (req,res) => {
+    const staffID = idCheck(req.params.id);
+    if(staffID != null){
+        const result = db.prepare(`SELECT * FROM staff WHERE id = ?`).get(staffID);
+        res.json(result);
+    } else {
+        res.status(404).json({error : "Staff Member not found"});
+    };
+});
+
 app.get('/api/tickets', (req,res) => {
     const result = db.prepare(`SELECT * FROM tickets`).all();
     res.json(result);
+});
+
+app.get('/api/tickets/:id', (req,res) => {
+    const ticketID = idCheck(req.params.id);
+    console.log(ticketID)
+    if(ticketID != null){
+        const result = db.prepare(`SELECT * FROM tickets WHERE id = ?`).get(ticketID);
+        res.json(result);
+    } else {
+        res.status(404).json({error : "Ticket not found"});
+    };
 });
 
 app.listen(PORT, (req,res) => {
