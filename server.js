@@ -32,6 +32,15 @@ app.get('/api/staff/:id', (req,res) => {
     };
 });
 
+app.post('/api/staff', (req,res) => {
+    const insert = db
+        .prepare(`INSERT INTO staff (name,email,phone,role) VALUES (?,?,?,?)`)
+    
+    insert.run(req.body.name,req.body.email,req.body.phone,req.body.role);
+});
+
+
+
 app.get('/api/tickets', (req,res) => {
     const result = db.prepare(`SELECT * FROM tickets`).all();
     res.json(result);
@@ -39,7 +48,6 @@ app.get('/api/tickets', (req,res) => {
 
 app.get('/api/tickets/:id', (req,res) => {
     const ticketID = idCheck(req.params.id);
-    console.log(ticketID)
     if(ticketID != null){
         const result = db.prepare(`SELECT * FROM tickets WHERE id = ?`).get(ticketID);
         res.json(result);
@@ -47,6 +55,15 @@ app.get('/api/tickets/:id', (req,res) => {
         res.status(404).json({error : "Ticket not found"});
     };
 });
+
+app.post('/api/tickets', (req,res) => {
+    const insert = db
+        .prepare(`INSERT INTO tickets (title,description,status,name,email) VALUES (?,?,?,?,?)`)
+    
+    insert.run(req.body.title,req.body.description,req.body.status,req.body.name,req.body.email);
+});
+
+
 
 app.listen(PORT, (req,res) => {
     console.log(`Server running at localhost:${PORT}`);
