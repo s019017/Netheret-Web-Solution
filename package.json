@@ -1,0 +1,21 @@
+{
+  "name": "task-2",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/s019017/Netheret-Web-Solution#readme",
+  "bugs": {
+    "url": "https://github.com/s019017/Netheret-Web-Solution/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s019017/Netheret-Web-Solution.git"
+  },
+  "type": "commonjs",
+  "main": "db.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
