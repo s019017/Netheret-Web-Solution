@@ -1,20 +1,22 @@
 //Submit ticket
 
 document.getElementById('submitTickets').addEventListener('submit', async (event) => {
+    const message = document.getElementById('submitMessage');
+    event.preventDefault();
     // Title Validation
     const title = document.getElementById('submitTitle').value.trim();
     if (title === '') {
-        event.preventDefault();
+        
         alert('Please enter a ticket title.');
         return;
     }
     if (title.length < 5) {
-        event.preventDefault();
+       
         alert('The ticket title must be at least 5 characters long.');
         return;
     }
     if (title.length > 100) {
-        event.preventDefault();
+        
         alert('The ticket title cannot exceed 100 characters.');
         return;
     }
@@ -22,17 +24,17 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
     // Desc Validation
     const desc = document.getElementById("submitDesc").value.trim();
     if (desc.length === 0) {
-        event.preventDefault();
+        
         alert("Please enter a description.");
         return;
     }
     if (desc.length < 10) {
-        event.preventDefault();
+        
         alert("Description must be at least 10 characters long.");
         return;
     }
     if (desc.length > 500) {
-        event.preventDefault();
+        
         alert("Description cannot exceed 500 characters.");
         return;
     }
@@ -44,7 +46,7 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
         status !== "In Progress" &&
         status !== "Completed"
     ) {
-        event.preventDefault();
+        
         alert("Please select a valid status.");
         return;
     }
@@ -53,22 +55,22 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
     const name = document.getElementById('submitName').value.trim();
     if (name === '') {
         alert('Name is required.');
-        event.preventDefault();
+        
         return;
     } else if (name.length < 2 || name.length > 50) {
         alert('Name must be between 2 and 50 characters.');
-        event.preventDefault();
+        
         return;
     } else if (!/^[A-Za-z\s'-]+$/.test(name)) {
         alert('Name can only contain letters, spaces, apostrophes, and hyphens.');
-        event.preventDefault();
+        
         return;
     };
 
     //email validation
     const email = document.getElementById("submitEmail").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        event.preventDefault();
+        
         alert("Please enter a valid email address.");
         return;
     };
@@ -78,19 +80,26 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
         description: desc,
         status: status,
         name: name,
-        email: email
+        email: email,
+        allocated: "none"
     };
-
+    
     const response = await fetch('/api/tickets', {
         method:"POST",
         body:JSON.stringify(ticket),
         headers: {"Content-Type" : "application/json"}
     });
-
     if(!response.ok){
+        message.textContent = "There was an error when submitting the ticket"
+        message.style.backgroundColor = '#f00'
+        message.style.color = '#000';
         return console.log("There was an error when submitting the ticket.")
+    } else {
+        message.style.backgroundColor = '#0f0';
+        message.style.color = '#000';
+        message.textContent = "Ticket Submitted Successfully"
     }
-    
+    document.getElementById('submitTickets').reset();
     alert("Success");
 });
 
@@ -98,26 +107,28 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
 //Submit ticket
 
 document.getElementById('staffAdding').addEventListener('submit', async (event) => {
+    const message = document.getElementById('newStaffMessage');
+    event.preventDefault()
     //name validation
     const name = document.getElementById('newStaffName').value.trim();
     if (name === '') {
         alert('Name is required.');
-        event.preventDefault();
+        
         return;
     } else if (name.length < 2 || name.length > 50) {
         alert('Name must be between 2 and 50 characters.');
-        event.preventDefault();
+        
         return;
     } else if (!/^[A-Za-z\s'-]+$/.test(name)) {
         alert('Name can only contain letters, spaces, apostrophes, and hyphens.');
-        event.preventDefault();
+        
         return;
     };
 
     //email validation
     const email = document.getElementById("newStaffEmail").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        event.preventDefault();
+        
         alert("Please enter a valid email address.");
         return;
     };
@@ -153,14 +164,14 @@ document.getElementById('staffAdding').addEventListener('submit', async (event) 
     */
 
     if(!/^(\(?(0|\+44)[1-9]{1}\d{1,4}?\)?\s?\d{3,4}\s?\d{3,4})$/.test(phone)){
-        event.preventDefault();
+        
         alert("You must enter a valid phone number");
         return;
     }
 
     const role = document.getElementById("newStaffRole").value;
     if (role == "none"){
-        event.preventDefault()
+        //event.preventDefault()
         alert("You must select a role for this staff member");
         return;
     }
@@ -179,9 +190,16 @@ document.getElementById('staffAdding').addEventListener('submit', async (event) 
     });
 
     if(!response.ok){
+        message.textContent = "There was an error when creating this staff"
+        message.style.backgroundColor = '#f00'
+        message.style.color = '#000';
         return console.log("There was an error when submitting the new staff member.")
+    } else {
+        message.textContent = "Staff created successfully."
+        message.style.backgroundColor = '#0f0'
+        message.style.color = '#000';
     }
-
+    document.getElementById('staffAdding').reset();
     alert("Success");
 
 });

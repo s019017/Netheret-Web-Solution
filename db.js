@@ -8,7 +8,8 @@ db.exec(`
         description TEXT NOT NULL,
         status TEXT NOT NULL,
         name TEXT NOT NULL,
-        email TEXT NOT NULL
+        email TEXT NOT NULL,
+        allocated TEXT NOT NULL
     )`
 );
 
@@ -35,12 +36,13 @@ if (staffCount.total === 0) {
 
 if (ticketsCount.total === 0) {
     const ticketInsert = db.prepare
-    (`INSERT INTO tickets (title,description,status,name,email) VALUES (?,?,?,?,?)`);
+    (`INSERT INTO tickets (title,description,status,name,email,allocated) VALUES (?,?,?,?,?,?)`);
     ticketInsert.run("Test Title",
         "Test description Test description Test description Test description Test description Test description Test description",
         "In Progress",
         "Test Person",
-        "email@email.email"
+        "email@email.email",
+        "none"
     );
 };
 

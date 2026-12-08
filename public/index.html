@@ -11,14 +11,21 @@
     <h1>All technical aspects are created here</h1>
 
     <!--Form for adding tickets-->
-    <form id="submitTickets" method="POST">
+    <form id="submitTickets">
         <h1>New Tickets</h1>
+        <p id="submitMessage"></p><br>
         <label>Ticket Title: </label><input name="title" id="submitTitle">
         <label>Ticket Description: </label><input name="desc" id="submitDesc">
-        <label>Ticket Status: </label><input name="status" id="submitStatus">
+        <label>Status: 
+            <select name="status" id="submitStatus">
+                <option value="Not Started">Not Started</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </label>
         <label>Your Name: </label><input name="name" id="submitName">
         <label>Your Email: </label><input name="email" id="submitEmail">
-        <button class="btn btn-primary" id="submitBtn">Submit</button>
+        <button class="btn btn-primary" id="submitBtn" type="submit">Submit</button>
     </form>
 
     <!--Form for editing tickets-->
@@ -29,12 +36,13 @@
         <label>Ticket Status: </label><input name="status" id="editStatus">
         <label>Your Name: </label><input name="name" id="editName">
         <label>Your Email: </label><input name="email" id="editEmail">
-        <button class="btn btn-primary" id="editSubmit">Submit</button>
+        <button class="btn btn-primary" id="editSubmit" type="submit">Submit</button>
     </form>
 
     <!--Form for adding staff-->
-    <form id="staffAdding" method="POST">
+    <form id="staffAdding">
         <h1>Add Staff</h1>
+        <p id="newStaffMessage"></p><br>
         <label>Name: </label><input name="name" id="newStaffName">
         <label>Email: </label><input name="email" id="newStaffEmail">
         <label>Phone Number: </label><input name="phoneNumber" id="newStaffPhone">
@@ -46,7 +54,7 @@
             <option value="manager">Manager</option>
             <option value="other">Other</option>
         </select>
-        <button class="btn btn-primary" id="staffAddingBtn">Submit</button>
+        <button class="btn btn-primary" id="staffAddingBtn" type="submit">Submit</button>
     </form>
 
     <!--Form for allocating team member-->

@@ -36,7 +36,8 @@ app.post('/api/staff', (req,res) => {
     const insert = db
         .prepare(`INSERT INTO staff (name,email,phone,role) VALUES (?,?,?,?)`)
     
-    insert.run(req.body.name,req.body.email,req.body.phone,req.body.role);
+    const response = insert.run(req.body.name,req.body.email,req.body.phone,req.body.role);
+    res.status(201).json({message: "Staff created"})
 });
 
 
@@ -61,6 +62,7 @@ app.post('/api/tickets', (req,res) => {
         .prepare(`INSERT INTO tickets (title,description,status,name,email) VALUES (?,?,?,?,?)`)
     
     insert.run(req.body.title,req.body.description,req.body.status,req.body.name,req.body.email);
+    res.status(201).json({message:"Ticket Created"})
 });
 
 
