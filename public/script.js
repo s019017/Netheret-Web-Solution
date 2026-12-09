@@ -1,10 +1,7 @@
 //Submit ticket
 
-document.getElementById('submitTickets').addEventListener('submit', async (event) => {
-    const message = document.getElementById('submitMessage');
-    event.preventDefault();
+function ticketValidation(title,desc,status,name,email){
     // Title Validation
-    const title = document.getElementById('submitTitle').value.trim();
     if (title === '') {
         
         alert('Please enter a ticket title.');
@@ -22,7 +19,6 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
     }
 
     // Desc Validation
-    const desc = document.getElementById("submitDesc").value.trim();
     if (desc.length === 0) {
         
         alert("Please enter a description.");
@@ -40,7 +36,6 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
     }
 
     // Status Validation
-    const status = document.getElementById("submitStatus").value.trim();
     if (
         status !== "Not Started" &&
         status !== "In Progress" &&
@@ -52,7 +47,6 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
     }
 
     //name validation
-    const name = document.getElementById('submitName').value.trim();
     if (name === '') {
         alert('Name is required.');
         
@@ -68,12 +62,30 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
     };
 
     //email validation
-    const email = document.getElementById("submitEmail").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         
         alert("Please enter a valid email address.");
         return;
     };
+    
+    return "Pass"
+}
+
+document.getElementById('submitTickets').addEventListener('submit', async (event) => {
+    const message = document.getElementById('submitMessage');
+    event.preventDefault();
+    
+    const title = document.getElementById('submitTitle').value.trim();
+    const desc = document.getElementById("submitDesc").value.trim();
+    const status = document.getElementById("submitStatus").value.trim();
+    const name = document.getElementById('submitName').value.trim();
+    const email = document.getElementById("submitEmail").value.trim();
+
+    const validationResponse = ticketValidation(title,desc,status,name,email)
+
+    if (!validationResponse) {
+        return;
+    }
 
     const ticket = {
         title: title,
@@ -100,11 +112,12 @@ document.getElementById('submitTickets').addEventListener('submit', async (event
         message.textContent = "Ticket Submitted Successfully"
     }
     document.getElementById('submitTickets').reset();
+
     alert("Success");
 });
 
 
-//Submit ticket
+//Submit staff
 
 document.getElementById('staffAdding').addEventListener('submit', async (event) => {
     const message = document.getElementById('newStaffMessage');
@@ -203,3 +216,217 @@ document.getElementById('staffAdding').addEventListener('submit', async (event) 
     alert("Success");
 
 });
+
+
+async function editTicketFormFill(id){
+    console.log('editTicket started')
+    const response = await fetch(`/api/tickets/${id}`);
+
+    if(!response.ok){
+        return console.log("There was an error when fetching that ticket.");
+    };
+
+    const ticket = await response.json();
+
+    const editForm = document.getElementById('editTickets');
+    const editTitle = document.getElementById('editTitle');
+    const editDesc = document.getElementById('editDesc');
+    const editStatus = document.getElementById('editStatus');
+    const editName = document.getElementById('editName');
+    const editEmail = document.getElementById('editEmail');
+    const editID = document.getElementById('editID')
+
+    editTitle.value = ticket.title;
+    editDesc.value = ticket.description;
+    editStatus.value = ticket.status;
+    editName.value = ticket.name;
+    editEmail.value = ticket.email;
+    editID.textContent = ticket.id;
+    
+}
+
+document.getElementById('editTickets').addEventListener('submit', async (event) => {
+    event.preventDefault()
+
+    const editForm = document.getElementById('editTickets')
+    const editMessage = document.getElementById('editMessage')
+    editMessage.textContent = ''
+    const editTitle = document.getElementById('editTitle').value;
+    const editDesc = document.getElementById('editDesc').value;
+    const editStatus = document.getElementById('editStatus').value;
+    const editName = document.getElementById('editName').value;
+    const editEmail = document.getElementById('editEmail').value;
+    const editID = document.getElementById('editID').textContent;
+
+    const validationResponse = ticketValidation(editTitle,editDesc,editStatus,editName,editEmail)
+    if(!validationResponse){
+        return;
+    };
+
+    const ticket = {
+        title: editTitle,
+        description: editDesc,
+        status: editStatus,
+        name: editName,
+        email: editEmail
+    }
+
+    const response = await fetch(`/api/tickets/${Number(editID)}`, {
+        method: 'PUT',
+        body: JSON.stringify(ticket),
+        headers: { 'Content-Type': 'application/json' }
+    })
+
+    if(!response.ok){
+        editMessage.textContent = 'There was an error when editing the form!'
+        editMessage.style.backgroundColor = '#0f0'
+        editMessage.style.color = '#000'
+        return console.log("There was an error sending the POST request.")
+    } else {
+        editMessage.textContent = 'Ticket successfully updated'
+        editMessage.style.backgroundColor = '#f00'
+        editMessage.style.color = '#000'
+    }
+
+    editForm.reset()
+})
+
+async function allocateFormFill(id, ticketID){
+    const response = await fetch('/api/staff');
+    if(!response.ok){
+        return console.log('There was an error fetching the staff.')
+    }
+
+    const staffList = document.getElementById('teamMemberDropdown');
+
+    const staff = await response.json();
+    
+    const t1Staff = staff.filter(p => p.role == 't1Support');
+    const t1Group = document.getElementById('t1SupGroup');
+    t1Staff.forEach(member => {
+        const memberOption = document.createElement('option')
+        memberOption.textContent = member.name;
+        memberOption.value = member.id;
+        t1Group.append(memberOption);
+    })
+    console.log(t1Staff)
+
+    const t2Staff = staff.filter(p => p.role == 't2Support');
+    const t2Group = document.getElementById('t2SupGroup');
+    t2Staff.forEach(member => {
+        const memberOption = document.createElement('option')
+        memberOption.textContent = member.name;
+        memberOption.value = member.id;
+        t2Group.append(memberOption);
+    })
+    console.log(t2Staff)
+
+    const t3Staff = staff.filter(p => p.role == 't3Support');
+    const t3Group = document.getElementById('t3SupGroup');
+    t3Staff.forEach(member => {
+        const memberOption = document.createElement('option')
+        memberOption.textContent = member.name;
+        memberOption.value = member.id;
+        t3Group.append(memberOption);
+    })
+    console.log(t3Staff)
+
+    const managerStaff = staff.filter(p => p.role == 'manager');
+    const managerGroup = document.getElementById('managerGroup');
+    managerStaff.forEach(member => {
+        const memberOption = document.createElement('option')
+        memberOption.textContent = member.name;
+        memberOption.value = member.id;
+        managerGroup.append(memberOption);
+    })
+    console.log(managerStaff)
+
+    const otherStaff = staff.filter(p => p.role == 'other');
+    const otherGroup = document.getElementById('otherGroup');
+    otherStaff.forEach(member => {
+        const memberOption = document.createElement('option')
+        memberOption.textContent = member.name;
+        memberOption.value = member.id;
+        otherGroup.append(memberOption);
+    })
+    console.log(otherStaff)
+
+    
+
+    for (let option of staffList.options) {
+        if (Number(option.value) === Number(id)){
+            option.selected = true;
+            break;
+        }
+    }
+
+    const titleLbl = document.getElementById('allocatedTitle')
+    const descLbl = document.getElementById('allocatedDesc')
+    const statusLbl = document.getElementById('allocatedStatus')
+    const idLbl = document.getElementById('allocatedTicketID')
+
+    const ticketResponse = await fetch(`/api/tickets/${ticketID}`)
+    if(!ticketResponse) return console.log('There was an error fetching that ticket')
+    const ticket = await ticketResponse.json()
+
+    titleLbl.textContent = ticket.title;
+    descLbl.textContent = ticket.description;
+    statusLbl.textContent = ticket.status;
+    idLbl.textContent = ticket.id;
+}
+
+document.getElementById('allocateSubmitBtn').addEventListener('click', async () => {
+    const allocatedStaff = document.getElementById('teamMemberDropdown').value;
+    const idLbl = document.getElementById('allocatedTicketID')
+    const result = await fetch(`api/ticketAllocation/${idLbl.textContent}`, {
+        method: 'PUT',
+        body: JSON.stringify({allocated:allocatedStaff}),
+        headers: {'Content-Type': 'application/json'}
+    })
+
+    if(!result.ok) return console.log("There was an error when updating this entry.");
+})
+
+
+async function displayAllTickets(){
+    const response = await fetch('/api/tickets');
+    if(!response.ok){
+        return console.log("There was an error fetching the tickets")
+    }
+
+    const tickets = await response.json()
+
+    const ticketList = document.getElementById('ticketList');
+    tickets.forEach((ticket) => {
+        const listItem = document.createElement('li');
+
+        listItem.innerHTML=`
+        <div>
+            <p>---------------</p>
+            <p><strong>${ticket.title}</strong></p>
+            <p>${ticket.description}</p>
+            <p>${ticket.status}</p>
+            <p>Allocated Team member: ${ticket.allocated}</p>
+            <button id="allocateBtn${ticket.id}" class="btn btn-primary">Allocate a Team member</button>
+            <p>${ticket.name}</p>
+            <p>${ticket.email}</p>
+            <button id="editBtn${ticket.id}" class="btn btn-primary">Edit</button>
+            <p>---------------</p>
+        </div>
+        `
+        ticketList.append(listItem);
+
+        const currentEditBtn = document.getElementById(`editBtn${ticket.id}`)
+        currentEditBtn.addEventListener('click', () => {
+            editTicketFormFill(ticket.id)
+        })
+
+        const currentAllocateBtn = document.getElementById(`allocateBtn${ticket.id}`)
+        currentAllocateBtn.addEventListener('click', () => {
+            allocateFormFill(ticket.allocated, ticket.id)
+        })
+
+    });
+}
+
+displayAllTickets()

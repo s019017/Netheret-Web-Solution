@@ -31,11 +31,13 @@
     <!--Form for editing tickets-->
     <form id="editTickets">
         <h1>Editting Tickets</h1>
+        <p id="editMessage"></p>
         <label>Ticket Title: </label><input name="title" id="editTitle">
         <label>Ticket Description: </label><input name="desc" id="editDesc">
         <label>Ticket Status: </label><input name="status" id="editStatus">
         <label>Your Name: </label><input name="name" id="editName">
         <label>Your Email: </label><input name="email" id="editEmail">
+        <p id="editID" hidden></p>
         <button class="btn btn-primary" id="editSubmit" type="submit">Submit</button>
     </form>
 
@@ -60,12 +62,20 @@
     <!--Form for allocating team member-->
     <form id="ticketAllocation">
         <h1>Allocate Team member</h1>
-        <label>Ticket Title: </label><p id="allocationTitle"></p>
-        <label>Ticket Desc: </label><p id="allocationDesc"></p>
+        <label>Ticket Title: </label><p id="allocatedTitle"></p>
+        <label>Ticket Desc: </label><p id="allocatedDesc"></p>
+        <label>Ticket Status: </label><p id="allocatedStatus"></p>
+        <p id="allocatedTicketID" hidden></p>
         <label>Allocated Team Member</label>
         <select id="teamMemberDropdown">
-            
+            <option disabled id="emptyOption">Choose a team member</option>
+            <optgroup id="t1SupGroup" label="Tier One Support"></optgroup>
+            <optgroup id="t2SupGroup" label="Tier Two Support"></optgroup>
+            <optgroup id="t3SupGroup" label="Tier Three Support"></optgroup>
+            <optgroup id="managerGroup" label="Manager"></optgroup>
+            <optgroup id="otherGroup" label="Other"></optgroup>
         </select>
+        <button type="submit" class="btn btn-primary" id="allocateSubmitBtn">Submit</button>
     </form>
 
     <!--All Tickets-->

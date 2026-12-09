@@ -9,7 +9,7 @@ db.exec(`
         status TEXT NOT NULL,
         name TEXT NOT NULL,
         email TEXT NOT NULL,
-        allocated TEXT NOT NULL
+        allocated INTEGER NOT NULL
     )`
 );
 
